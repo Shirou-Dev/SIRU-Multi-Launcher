@@ -1,0 +1,29 @@
+[package]
+name = "siru-multi-launcher-v2"
+version = "3.0.0"
+description = "SIRU Multi Launcher"
+authors = ["SIRU-DEV"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2.0.0", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+sysinfo = "0.33"
+winreg = "0.52" # สำหรับเจาะ Registry หา Steam
+rusty-leveldb = "3.0.0" # ฐานข้อมูล Native LevelDB
+tauri-plugin-updater = "2"
+tokio = { version = "1", features = ["net", "time", "io-util", "macros"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = "s"
+strip = true
+
